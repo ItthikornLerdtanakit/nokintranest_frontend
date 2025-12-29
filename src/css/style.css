@@ -1,0 +1,188 @@
+@font-face {
+    font-family: 'Aptos';
+    src: url('./font/Aptos.ttf');
+}
+
+@font-face {
+    font-family: 'Aptos';
+    src: url('./font/Aptos-Bold.ttf');
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: 'NotoSansThai';
+    src: url('./font/NotoSansThai-VariableFont_wdth,wght.ttf');
+}
+
+.table tbody tr td, .table thead tr th {
+  background-color: inherit !important;
+}
+
+
+body {
+    font-family: 'Aptos', 'NotoSansThai', sans-serif;
+    font-size: 18px;
+    background-color: #f9f9f9;
+}
+
+.midpoint {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+fieldset, legend {
+    all: revert;
+    border-radius: 5px;
+}
+
+.navbars1 {
+    height: 70px;
+    background-color: #ffcb0b;
+}
+
+.navbars2 {
+    height: 40px;
+    background-color: #e4dcd1;
+}
+
+.logonokair {
+    height: 60px;
+}
+
+.welcome-btn {
+    position: absolute;
+    bottom: 8vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 100px;
+    border-radius: 50px;
+    font-size: 45px;
+    font-weight: 500;
+    background: transparent;
+    border: 4px solid white;
+    color: white;
+}
+
+.hero {
+    height: calc(100vh - 40px);
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+}
+
+.btns {
+    width: 230px;
+    height: 60px;
+    border-radius: 50px;
+    font-size: 22px;
+    background: transparent;
+    border: 2px solid black;
+    color: black;
+}
+
+.card-item {
+    width: 400px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.buttonnone {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.title-top {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ff8a4c;
+    margin-bottom: 4px;
+}
+
+.title-main {
+    font-size: 64px;
+    font-weight: 800;
+    color: #000;
+    line-height: 0.9;
+}
+
+.title-sub {
+    font-size: 36px;
+    font-weight: 600;
+    color: #f5b400;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.card {
+    border: none;
+}
+
+.gapnavbar {
+    gap: 60px;
+}
+
+.title-section {
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-bottom: 3px solid black;
+    padding-bottom: 10px;
+}
+
+.card-detail {
+    border: 2px solid black;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    background-color: white;
+}
+
+@media screen and (max-width: 1600px) {
+    .page-scale {
+        transform: scale(0.85) translateY(-8%);
+        margin-bottom: -20%;
+    }
+
+    .navbars2 .w-100 {
+        flex-wrap: nowrap !important;
+    }
+
+    .navbars2 .col-8 {
+        gap: 25px !important;
+    }
+
+    .navbars2 button {
+        font-size: 14px !important;
+    }
+
+    .navbars2 .col-2:last-child input {
+        width: 220px !important;
+    }
+
+    .gapnavbar {
+        gap: 40px;
+    }
+}
+
+
+@media screen and (max-width: 1400px) {
+    .page-scale {
+        transform: scale(0.75) translateY(-16%);
+    }
+
+    .gapnavbar {
+        gap: 37px;
+    }
+
+    .marginbottomhome {
+        margin-bottom: -40%;
+    }
+}
