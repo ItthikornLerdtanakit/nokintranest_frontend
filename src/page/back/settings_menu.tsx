@@ -31,16 +31,16 @@ const SettingsMenu = () => {
         const result = await get_menu();
         setMenu(result);
         setDefaultMenu(() => {
-            const updatedMenus: any[] = [];
+            const updatedMenu: any[] = [];
             for (let i = 0; i < 4; i++) {
                 const findactive = result.find((m: MenuItem) => m.menu_status === `Active${i + 1}`)!;
                 const url = findactive.menu_type === 'link' ? findactive.menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/menu/' + findactive.menu_name;
-                updatedMenus.push({
+                updatedMenu.push({
                     button: findactive.menu_button,
                     url: url
                 });
             }
-            return updatedMenus;
+            return updatedMenu;
         });
     }
 
@@ -82,13 +82,16 @@ const SettingsMenu = () => {
 
     const savemenu = async () => {
         const button_name = document.getElementById('button_name') as HTMLInputElement;
-        if (!button_name.value) {
+        const redirect = document.getElementById('redirect') as HTMLInputElement;
+        if (!button_name.value || !redirect.value) {
             checkvalueinput(button_name, button_name.value);
+            checkvalueinput(redirect, redirect.value);
             alertsmall('warning', 'Please complete all required fields.');
             return;
         }
         const formData = new FormData();
-        formData.append('menu_button', button_name.value)
+        formData.append('menu_button', button_name.value);
+        formData.append('menu_redirect', redirect.value);
         formData.append('image_menu', FileMenu!);
         const result = await save_menu(formData);
         if (result === 'success') {
@@ -113,10 +116,10 @@ const SettingsMenu = () => {
         }
     }
 
-    const deletemenu = async (menu_id: number, menu_name: string) => {
+    const deletemenu = async (menu_id: number, menu_name: string, menu_type: string) => {
         const response = await alertquestion(`Do you want to delete ${menu_name} ?`);
         if (response.isConfirmed) {
-            const result = await delete_menu(menu_id, menu_name);
+            const result = await delete_menu(menu_id, menu_name, menu_type);
             if (result === 'success') {
                 alertsmall('success', 'Delete Menu Image Successfully.');
                 get_database();
@@ -129,9 +132,11 @@ const SettingsMenu = () => {
     const [ShowModal, setShowModal] = useState(false);
     const [MenuID, setMenuID] = useState(0);
     const [MenuButton, setMenuButton] = useState('');
-    const OpenModalEdit = (menu_id: number, menu_button: string) => {
+    const [MenuRedirect, setMenuRedirect] = useState('');
+    const OpenModalEdit = (menu_id: number, menu_button: string, menu_redirect: string) => {
         setMenuID(menu_id);
         setMenuButton(menu_button);
+        setMenuRedirect(menu_redirect);
         setShowModal(true);
     }
     const handleCloseModal = () => setShowModal(false);
@@ -140,7 +145,7 @@ const SettingsMenu = () => {
         <div className='d-flex'>
             <Sidebar page={2} />
             <Container fluid className='py-4 content flex-grow-1'>
-                <div className='title-section' style={{ fontSize: 26 }}>Settings Menu Page</div>
+                <div className='title-section' style={{ fontSize: 26 }}>Settings Menu Home Page</div>
                 <Row className='mt-4'>
                     <Col md={12}>
                         <Row>
@@ -148,7 +153,7 @@ const SettingsMenu = () => {
                                 <Col md={12} className='midpoint' style={{ gap: 30 }}>
                                     {Array.from({ length: 4 }).map((_, i) => (
                                         <div key={i + 1} className='midpoint' style={{ flexDirection: 'column', gap: 20, border: SelectActive === `Active${i + 1}` ? '4px solid #ffcb0b' : '2px solid #d1d5d8', backgroundColor: SelectActive === `Active${i + 1}` ? '#fff7d1' : '', padding: 20, borderRadius: 10 }}>
-                                            <img src={DefaultMenu[i].url || undefined} alt='menu' style={{ borderRadius: 25 }} />
+                                            <img src={DefaultMenu[i].url || undefined} alt='menu' style={{ width: 250, height: 250, borderRadius: 25 }} />
                                             <button className='btns'>{DefaultMenu[i].button}</button>
                                             {SelectActive === `Active${i + 1}` ? (
                                                 <Button variant='dark' className='midpoint' style={{ width: 100 }} onClick={() => setSelectActive('')}>Cancel</Button>
@@ -173,7 +178,7 @@ const SettingsMenu = () => {
                                                             <FileImage size={28} />
                                                             <div>
                                                                 <strong>File Image Name</strong>
-                                                                <div>{FileInfo?.name}</div>
+                                                                <div style={{ maxWidth: 300, wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{FileInfo?.name}</div>
                                                             </div>
                                                         </Col>
                                                         <Col md={12} className='mt-2 d-flex align-items-center gap-2'>
@@ -199,6 +204,12 @@ const SettingsMenu = () => {
                                                             <Form.Control type='text' id='button_name' onChange={(e) => checkvalueinput(e.target, e.target.value)} placeholder='Enter your text here...' />
                                                         </Form.Group>
                                                     </Form>
+                                                    <Form className='mb-4'>
+                                                        <Form.Group>
+                                                            <Form.Label>Redirect:</Form.Label>
+                                                            <Form.Control type='text' id='redirect' onChange={(e) => checkvalueinput(e.target, e.target.value)} placeholder='Enter your text here...' />
+                                                        </Form.Group>
+                                                    </Form>
                                                 </Col>
                                             </Row>
                                             <div className='mt-2 midpoint'>
@@ -221,10 +232,11 @@ const SettingsMenu = () => {
                                 <Col md={12} className='mt-2'>
                                     <Table className='text-center' style={{ width: '100%', backgroundColor: '#fff7d1', border: '3px solid #ffca2c', verticalAlign: 'middle' }}>
                                         <thead>
-                                            <tr style={{ background: '#ffc107' }}>
+                                            <tr style={{ background: '#ffc107', verticalAlign: 'middle' }}>
                                                 <th>Menu No</th>
                                                 <th>Menu Name</th>
                                                 <th>Menu Button</th>
+                                                <th>Menu Redirect</th>
                                                 <th>Menu Size</th>
                                                 <th>Menu Status</th>
                                                 <th>Menu Date</th>
@@ -237,6 +249,7 @@ const SettingsMenu = () => {
                                                     <td>{i + 1}</td>
                                                     <td>{row.menu_name}</td>
                                                     <td>{row.menu_button}</td>
+                                                    <td>{row.menu_redirect}</td>
                                                     <td>{FormatSize(row.menu_size)}</td>
                                                     <td>{row.menu_status}</td>
                                                     <td>{row.menu_created_at}</td>
@@ -244,8 +257,8 @@ const SettingsMenu = () => {
                                                         {SelectActive && (
                                                             <Button variant='warning' className='me-2' disabled={row.menu_status === 'Active1' || row.menu_status === 'Active2' || row.menu_status === 'Active3' || row.menu_status === 'Active4'} onClick={() => updatedefaultmenu(Number(row.menu_id))}><Check size={18} /></Button>
                                                         )}
-                                                        <Button variant='info' className='me-2' onClick={() => OpenModalEdit(Number(row.menu_id), row.menu_button)}><Pencil size={18} /></Button>
-                                                        <Button variant='dark' disabled={row.menu_status === 'Active1' || row.menu_status === 'Active2' || row.menu_status === 'Active3' || row.menu_status === 'Active4'} onClick={() => deletemenu(Number(row.menu_id), row.menu_name)}><Trash2 size={18} /></Button>
+                                                        <Button variant='info' className='me-2' onClick={() => OpenModalEdit(Number(row.menu_id), row.menu_button, row.menu_redirect)}><Pencil size={18} /></Button>
+                                                        <Button variant='dark' disabled={row.menu_status === 'Active1' || row.menu_status === 'Active2' || row.menu_status === 'Active3' || row.menu_status === 'Active4'} onClick={() => deletemenu(Number(row.menu_id), row.menu_name, row.menu_type)}><Trash2 size={18} /></Button>
                                                     </td>
                                                 </tr>
                                             ))}
@@ -258,7 +271,7 @@ const SettingsMenu = () => {
                     </Col>
                 </Row>
             </Container>
-            <Modaleditmenu ShowModal={ShowModal} handleCloseModal={handleCloseModal} MenuID={MenuID} MenuButton={MenuButton} get_database={get_database} />
+            <Modaleditmenu ShowModal={ShowModal} handleCloseModal={handleCloseModal} MenuID={MenuID} MenuButton={MenuButton} MenuRedirect={MenuRedirect} get_database={get_database} />
         </div>
     )
 }

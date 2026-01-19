@@ -33,16 +33,16 @@ const Navbars = () => {
                             <BsGrid3X3GapFill size={26} />
                             <button className='buttonnone' onClick={() => navigate('/home')}><ImHome size={26} /></button>
                         </Col>
-                        <Col className='col-xxl-8 col-auto gapnavbar' style={{ display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                            <button className='buttonnone' style={{ fontWeight: 'bold' }}>Nok Document</button>
-                            <button className='buttonnone' style={{ fontWeight: 'bold' }}>Nok Annoucement</button>
+                        <Col className='col-xxl-9 col-auto gapnavbar' style={{ display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                            <button className='buttonnone' style={{ fontWeight: 'bold' }} onClick={() => navigate('/document')}>Nok Document</button>
+                            <button className='buttonnone' style={{ fontWeight: 'bold' }} onClick={() => navigate('/announcement')}>Nok Annoucement</button>
                             <button className='buttonnone' style={{ fontWeight: 'bold' }}>Links</button>
                             <button className='buttonnone' style={{ fontWeight: 'bold' }}>NoL Safety and Security</button>
                             <button className='buttonnone' style={{ fontWeight: 'bold' }}>Nok Learning and Development</button>
                             <button className='buttonnone' style={{ fontWeight: 'bold' }} onClick={() => navigate('/directory')}>Employee Directory</button>
                         </Col>
-                        <Col className='col-3' style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px' }}>
-                            <InputGroup style={{ width: 280, height: 28 }}>
+                        <Col className='col-xxl-2 col-xs-auto' style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10 }}>
+                            <InputGroup style={{ width: 200, height: 28 }}>
                                 <InputGroup.Text style={{ background: 'white', borderRadius: '25px 0 0 25px', padding: '0 10px', height: 28, display: 'flex', alignItems: 'center' }}>
                                     <BsSearch size={14} /> 
                                 </InputGroup.Text>

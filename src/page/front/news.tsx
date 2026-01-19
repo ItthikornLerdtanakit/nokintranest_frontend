@@ -1,21 +1,38 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
+import type { NewsItem } from '../component/interfaces';
+
 import Navbars from '../component/navbar';
 import Footer from '../component/footer';
+import { get_images_news } from '../component/connectdatabase';
 
 import { FaChevronLeft } from 'react-icons/fa6';
 
 const News = () => {
+    const location = useLocation();
     const navigate = useNavigate();
 
     useEffect(() => {
         document.title = 'News';
+        if (!location.state) {
+            navigate(-1);
+        }
+        get_database();
     }, []);
+
+    const [Selected, setSelected] = useState<number>(0);
+    const [News, setNews] = useState<NewsItem>();
+    const [GetImage, setGetImage] = useState<string[]>([]);
+    const get_database = async () => {
+        setNews(location.state);
+        const result = await get_images_news(location.state?.news_id);
+        setGetImage(result);
+    }
 
     return (
         <Container fluid className='d-flex flex-column' style={{ height: '100vh' }}>
@@ -29,27 +46,22 @@ const News = () => {
                     </Row>
                     <Row>
                         <Col md={12} className='text-center'>
-                            <span style={{ fontSize: 40, fontWeight: 600 }}>สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ</span>
+                            <span style={{ fontSize: 40, fontWeight: 600 }}>{News?.news_title}</span>
                         </Col>
                     </Row>
                     <Row className='mt-5 mx-auto'>
-                        <Col md={12}>
-                            <p>เพื่อการกระตุ้นเศรษฐกิจการท่องเที่ยวในช่วงHigh seasonจังหวัดน่าน วันที่ 29 ต.ค. 66 เวลา 09.30 น. ที่ท่าอากาศยานน่านนคร นาย นิวัฒน์ งามธุระ รองผู้ว่าราชการจังหวัดน่าน พร้อมหัวหน้าส่วนราชการและผู้ประกอบการธุรกิจท่องเที่ยว ร่วมต้อนรับผู้โดยสารเที่ยวบินปฐมฤกษ์สายการบินนกแอร์ เส้นทาง กรุงเทพฯ (ดอนเมือง) – น่าน อย่างเป็นทางการ</p>
-                        </Col>
-                    </Row>
-                    <Row className='mt-5 mx-auto'>
-                        <Col md={8}>
-                            <p className='mb-5'>เพื่อการกระตุ้นเศรษฐกิจการท่องเที่ยวในช่วงHigh seasonจังหวัดน่าน วันที่ 29 ต.ค. 66 เวลา 09.30 น. ที่ท่าอากาศยานน่านนคร นาย นิวัฒน์ งามธุระ รองผู้ว่าราชการจังหวัดน่าน พร้อมหัวหน้าส่วนราชการและผู้ประกอบการธุรกิจท่องเที่ยว ร่วมต้อนรับผู้โดยสารเที่ยวบินปฐมฤกษ์สายการบินนกแอร์ เส้นทาง กรุงเทพฯ (ดอนเมือง) – น่าน อย่างเป็นทางการ</p>
-                            <p className='mb-5'>ท่าอากาศยานน่านนครปฏิบัติตามมาตรการสาธารณสุข มีจุดคัดกรองเข้า-ออก ทำความสะอาดอาคารและสุขภัณฑ์หลังเที่ยวบินสุดท้าย เพื่อสร้างความมั่นใจด้านความปลอดภัยแก่ผู้โดยสาร</p>
-                            <div className='midpoint' style={{ gap: 50, flexWrap: 'wrap' }}>
-                                <img src='https://placehold.co/200x200' alt='banner' style={{ borderRadius: 25 }} />
-                                <img src='https://placehold.co/200x200' alt='banner' style={{ borderRadius: 25 }} />
-                                <img src='https://placehold.co/200x200' alt='banner' style={{ borderRadius: 25 }} />
-                                <img src='https://placehold.co/200x200' alt='banner' style={{ borderRadius: 25 }} />
+                        <Col md={5}>
+                            <div className='position-relative'>
+                                <img src={GetImage[Selected]} alt='test' className={`rounded-4 border hero-variant-${Selected}`} style={{ width: 600 }} />
                             </div>
+                            {GetImage.map((src, i) => (
+                                <button key={i + 1} type='button' className='buttonnone me-3 mt-3' style={{ border: '1px solid black' }} onClick={() => setSelected(i)}>
+                                    <img src={src} alt='test' style={{ width: 70 }} />
+                                </button>
+                            ))}
                         </Col>
-                        <Col md={4}>
-                            <img src='https://placehold.co/450x550' alt='banner' style={{ borderRadius: 25 }} />
+                        <Col md={7}>
+                            <p style={{ whiteSpace: 'pre-line' }}>{News?.news_content}</p>
                         </Col>
                     </Row>
                 </div>

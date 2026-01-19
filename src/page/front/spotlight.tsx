@@ -1,12 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
+import type { SpotLightMenuItem } from '../component/interfaces';
+
 import Navbars from '../component/navbar';
 import Footer from '../component/footer';
+import { get_spotlight_menu } from '../component/connectdatabase';
 
 import { FaChevronLeft } from 'react-icons/fa6';
 
@@ -16,7 +19,27 @@ const Spotlight = () => {
 
     useEffect(() => {
         document.title = 'Spotlight';
+        get_database();
     }, []);
+
+
+    const [DefaultSpotLightMenu, setDefaultSpotLightMenu] = useState([{ button: '', redirect: '', url: '' }]);
+    const get_database = async () => {
+        const result = await get_spotlight_menu();
+        setDefaultSpotLightMenu(() => {
+            const updatedSpotLightMenu: any[] = [];
+            for (let i = 0; i < 3; i++) {
+                const findactive = result.find((m: SpotLightMenuItem) => m.spotlight_menu_status === `Active${i + 1}`)!;
+                const url = findactive.spotlight_menu_type === 'link' ? findactive.spotlight_menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/spotlight_menu/' + findactive.spotlight_menu_name;
+                updatedSpotLightMenu.push({
+                    button: findactive.spotlight_menu_button,
+                    redirect: findactive.spotlight_menu_redirect,
+                    url: url
+                });
+            }
+            return updatedSpotLightMenu;
+        });
+    }
 
     return (
         <Container fluid className='d-flex flex-column' style={{ height: '100vh' }}>
@@ -43,24 +66,14 @@ const Spotlight = () => {
                 <Row className='mt-3 justify-content-between align-items-center'>
                     <Col md={12} className='mx-auto'>
                         <Row className='midpoint gx-3 justify-content-center mx-auto' style={{ maxWidth: 1600 }}>
-                            <Col md={4} className='text-center mb-3'>
-                                <img src='https://placehold.co/400x600' alt='banner' className='img-fluid' style={{ borderRadius: 25 }} />
-                                <div className='midpoint'>
-                                    <button className='btn mt-3' style={{ height: 70, width: 400, backgroundColor: '#ffeda5', fontSize: 20 }} onClick={() => navigate('/spotlight_servicemind')}>SERVICE MIND</button>
-                                </div>
-                            </Col>
-                            <Col md={4} className='text-center mb-3' style={{ width: '31%' }}>
-                                <img src='https://placehold.co/400x600' alt='banner' className='img-fluid' style={{ borderRadius: 25 }} />
-                                <div className='midpoint'>
-                                    <button className='btn mt-3' style={{ height: 70, width: 400, backgroundColor: '#ffeda5', fontSize: 20 }} onClick={() => navigate('/spotlight_teamwork')}>TEAMWORK</button>
-                                </div>
-                            </Col>
-                            <Col md={4} className='text-center mb-3' style={{ width: '31%' }}>
-                                <img src='https://placehold.co/400x600' alt='banner' className='img-fluid' style={{ borderRadius: 25 }} />
-                                <div className='midpoint'>
-                                    <button className='btn mt-3' style={{ height: 70, width: 400, backgroundColor: '#ffeda5', fontSize: 20 }} onClick={() => navigate('/spotlight_dedication')}>DEDICATION</button>
-                                </div>
-                            </Col>
+                            {DefaultSpotLightMenu?.map((item, index) => (
+                                <Col key={index + 1} md={4} className='text-center mb-3'>
+                                    <img src={item.url} alt='banner' className='img-fluid' style={{ borderRadius: 25 }} />
+                                    <div className='midpoint'>
+                                        <button className='btn mt-3' style={{ height: 70, width: 400, backgroundColor: '#ffeda5', fontSize: 20 }} onClick={() => navigate('/spotlight_' + item.redirect)}>{item.button}</button>
+                                    </div>
+                                </Col>
+                            ))}
                         </Row>
                     </Col>
                 </Row>

@@ -24,6 +24,7 @@ const Modaleditcorporatemenu = (item: ModalItem) => {
         if (!corporate_menu_button.value || !corporate_menu_description.value) {
             checkvalueinput(corporate_menu_button, corporate_menu_button.value);
             checkvalueinput(corporate_menu_description, corporate_menu_description.value);
+            alertsmall('warning', 'Please complete all required fields.');
             return;
         }
         const result = await update_edit_corporate_menu(CorporateMenuID, corporate_menu_button.value, corporate_menu_description.value);

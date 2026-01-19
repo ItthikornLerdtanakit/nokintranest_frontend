@@ -31,17 +31,17 @@ const SettingsCorporateMenu = () => {
         const result = await get_corporate_menu();
         setCorporateMenu(result);
         setDefaultCorporateMenu(() => {
-            const updatedMenus: any[] = [];
+            const updatedCorporateMenu: any[] = [];
             for (let i = 0; i < 3; i++) {
                 const findactive = result.find((c: CorporateMenuItem) => c.corporate_menu_status === `Active${i + 1}`)!;
                 const url = findactive.corporate_menu_type === 'link' ? findactive.corporate_menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/corporate_menu/' + findactive.corporate_menu_name;
-                updatedMenus.push({
+                updatedCorporateMenu.push({
                     url: url,
                     button: findactive.corporate_menu_button,
                     description: findactive.corporate_menu_description
                 });
             }
-            return updatedMenus;
+            return updatedCorporateMenu;
         });
     }
 
@@ -96,11 +96,11 @@ const SettingsCorporateMenu = () => {
         formData.append('image_corporate_menu', FileCorporateMenu!);
         const result = await save_corporate_menu(formData);
         if (result === 'success') {
-            alertsmall('success', 'Add Menu Image Successfully.');
             get_database();
             setFileCorporateMenu(null);
             setFileInfo(null);
             setPreview('');
+            alertsmall('success', 'Add Menu Image Successfully.');
         } else {
             alerterror('You cannot log in. Please contact the system administrator for assistance.');
         }
@@ -117,10 +117,10 @@ const SettingsCorporateMenu = () => {
         }
     }
 
-    const deletecorporatemenu = async (corporate_menu_id: number, corporate_menu_name: string) => {
+    const deletecorporatemenu = async (corporate_menu_id: number, corporate_menu_name: string, corporate_menu_type: string) => {
         const response = await alertquestion(`Do you want to delete ${corporate_menu_name} ?`);
         if (response.isConfirmed) {
-            const result = await delete_corporate_menu(corporate_menu_id, corporate_menu_name);
+            const result = await delete_corporate_menu(corporate_menu_id, corporate_menu_name, corporate_menu_type);
             if (result === 'success') {
                 alertsmall('success', 'Delete Corporate Menu Image Successfully.');
                 get_database();
@@ -146,15 +146,15 @@ const SettingsCorporateMenu = () => {
         <div className='d-flex'>
             <Sidebar page={4} />
             <Container fluid className='py-4 content flex-grow-1'>
-                <div className='title-section' style={{ fontSize: 26 }}>Settings Corporate Menu Page</div>
+                <div className='title-section' style={{ fontSize: 26 }}>Settings Corporate Menu Home Page</div>
                 <Row className='mt-4'>
                     <Col md={12}>
                         <Row>
-                            <div className='mt-2 '>
+                            <div className='mt-2'>
                                 <Col md={12} className='midpoint' style={{ gap: 50 }}>
                                     {Array.from({ length: 3 }).map((_, i) => (
                                         <div key={i + 1} className='card-item' style={{ flexDirection: 'column', gap: 0, border: SelectActive === `Active${i + 1}` ? '4px solid #ffcb0b' : '2px solid #d1d5d8', backgroundColor: SelectActive === `Active${i + 1}` ? '#fff7d1' : '', padding: 20, borderRadius: 10 }}>
-                                            <img src={DefaultCorporateMenu[i].url || undefined} alt='corporate_menu' style={{ borderRadius: 25 }} />
+                                            <img src={DefaultCorporateMenu[i].url || undefined} alt='corporate_menu' style={{ width: 350, height: 200, borderRadius: 25 }} />
                                             <button className='btns mt-4'>{DefaultCorporateMenu[i].button}</button>
                                             <p className='mt-4' style={{ textAlign: 'center' }}>{DefaultCorporateMenu[i].description}</p>
                                             {SelectActive === `Active${i + 1}` ? (
@@ -234,7 +234,7 @@ const SettingsCorporateMenu = () => {
                                 <Col md={12} className='mt-2'>
                                     <Table className='text-center' style={{ width: '100%', backgroundColor: '#fff7d1', border: '3px solid #ffca2c', verticalAlign: 'middle' }}>
                                         <thead>
-                                            <tr style={{ background: '#ffc107' }}>
+                                            <tr style={{ background: '#ffc107', verticalAlign: 'middle' }}>
                                                 <th>Corporate Menu No</th>
                                                 <th>Corporate Menu Name</th>
                                                 <th>Corporate Menu Button</th>
@@ -260,7 +260,7 @@ const SettingsCorporateMenu = () => {
                                                             <Button variant='warning' className='me-2' disabled={row.corporate_menu_status === 'Active1' || row.corporate_menu_status === 'Active2' || row.corporate_menu_status === 'Active3'} onClick={() => updatedefaultcorporatemenu(Number(row.corporate_menu_id))}><Check size={18} /></Button>
                                                         )}
                                                         <Button variant='info' className='me-2' onClick={() => OpenModalEdit(Number(row.corporate_menu_id), row.corporate_menu_button, row.corporate_menu_description)}><Pencil size={18} /></Button>
-                                                        <Button variant='dark' disabled={row.corporate_menu_status === 'Active1' || row.corporate_menu_status === 'Active2' || row.corporate_menu_status === 'Active3'} onClick={() => deletecorporatemenu(Number(row.corporate_menu_id), row.corporate_menu_name)}><Trash2 size={18} /></Button>
+                                                        <Button variant='dark' disabled={row.corporate_menu_status === 'Active1' || row.corporate_menu_status === 'Active2' || row.corporate_menu_status === 'Active3'} onClick={() => deletecorporatemenu(Number(row.corporate_menu_id), row.corporate_menu_name, row.corporate_menu_type)}><Trash2 size={18} /></Button>
                                                     </td>
                                                 </tr>
                                             ))}

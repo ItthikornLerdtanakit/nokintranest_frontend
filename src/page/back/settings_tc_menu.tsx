@@ -6,6 +6,7 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import Table from 'react-bootstrap/Table';
 import Form from 'react-bootstrap/Form';
+import Card from 'react-bootstrap/Card';
 
 import type { FileInfoTypeItem, TCMenuItem } from '../component/interfaces';
 
@@ -31,18 +32,18 @@ const SettingsTCMenu = () => {
         const result = await get_tc_menu();
         setTCMenu(result);
         setDefaultTCMenu(() => {
-            const updatedMenus: any[] = [];
+            const updatedTCMenu: any[] = [];
             for (let i = 0; i < 4; i++) {
                 const findactive = result.find((c: TCMenuItem) => c.tc_menu_status === `Active${i + 1}`)!;
                 const url = findactive.tc_menu_type === 'link' ? findactive.tc_menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/tc_menu/' + findactive.tc_menu_name;
-                updatedMenus.push({
+                updatedTCMenu.push({
                     url: url,
                     title: findactive.tc_menu_title,
                     description1: findactive.tc_menu_description1,
                     description2: findactive.tc_menu_description2
                 });
             }
-            return updatedMenus;
+            return updatedTCMenu;
         });
     }
 
@@ -121,10 +122,10 @@ const SettingsTCMenu = () => {
         }
     }
 
-    const deletetcmenu = async (tc_menu_id: number, tc_menu_name: string) => {
+    const deletetcmenu = async (tc_menu_id: number, tc_menu_name: string, tc_menu_type: string) => {
         const response = await alertquestion(`Do you want to delete ${tc_menu_name} ?`);
         if (response.isConfirmed) {
-            const result = await delete_tc_menu(tc_menu_id, tc_menu_name);
+            const result = await delete_tc_menu(tc_menu_id, tc_menu_name, tc_menu_type);
             if (result === 'success') {
                 alertsmall('success', 'Delete Traning Courses Menu Image Successfully.');
                 get_database();
@@ -148,48 +149,63 @@ const SettingsTCMenu = () => {
     }
     const handleCloseModal = () => setShowModal(false);
 
+
     return (
         <div className='d-flex'>
             <Sidebar page={3} />
             <Container fluid className='py-4 content flex-grow-1'>
-                <div className='title-section' style={{ fontSize: 26 }}>Settings Training Courses Menu Page</div>
+                <div className='title-section' style={{ fontSize: 26 }}>Settings Training Courses Menu Home Page</div>
                 <Row className='mt-4'>
                     <Col md={12}>
                         <Row>
-                            <div className='mt-2 '>
-                                <Row className="gx-5 gy-4">
-                                    <Col md={6} className='d-flex justify-content-start align-items-center flex-column' style={{ gap: 20, border: SelectActive === 'Active1' ? '4px solid #ffcb0b' : '2px solid #d1d5d8', backgroundColor: SelectActive === 'Active1' ? '#fff7d1' : '', padding: 20, borderRadius: 10 }}>
-                                        <img src={DefaultTCMenu[0].url} alt='banner' className='img-fluid' style={{ border: '2px solid black', borderRadius: 25 }} />
-                                        <h1>{DefaultTCMenu[0].title}</h1>
-                                        <div style={{ width: '60%' }}>
-                                            <p style={{ textAlign: 'center' }}>{DefaultTCMenu[0].description1}</p>
-                                            <p style={{ textAlign: 'center' }}>{DefaultTCMenu[0].description2}</p>
-                                        </div>
-                                        {SelectActive === 'Active1' ? (
-                                            <Button variant='dark' className='midpoint' style={{ width: 100 }} onClick={() => setSelectActive('')}>Cancel</Button>
-                                        ) : (
-                                            <Button variant='warning' className='midpoint' style={{ width: 100 }} onClick={() => setSelectActive('Active1')}>Select</Button>
-                                        )}
-                                    </Col>
-                                    <Col md={6}>
-                                        {Array.from({ length: 3 }).map((_, i) => (
-                                            <Row key={i + 2} className='mb-2' style={{ border: SelectActive === `Active${i + 2}` ? '4px solid #ffcb0b' : '2px solid #d1d5d8', backgroundColor: SelectActive === `Active${i + 2}` ? '#fff7d1' : '', padding: 20, borderRadius: 10 }}>
-                                                <Col md={12} className='mb-3 d-flex'>
-                                                    <img src={DefaultTCMenu[i + 1].url} alt='banner' style={{ border: '2px solid black', borderRadius: 25, width: 370, height: 'auto', marginRight: 20 }} />
-                                                    <div>
-                                                        <h3>{DefaultTCMenu[i + 1].title}</h3>
-                                                        <p style={{ maxWidth: '500px' }}>{DefaultTCMenu[i + 1].description1}</p>
-                                                        {SelectActive === `Active${i + 2}` ? (
-                                                            <Button variant='dark' className='midpoint' style={{ width: 100 }} onClick={() => setSelectActive('')}>Cancel</Button>
+                            <div className='mt-2'>
+                                <Col md={12} className='midpoint'>
+                                    <Col md={12}>
+                                        <Row className='gx-4 gy-4'>
+                                            <Col md={6}>
+                                                <Card style={{ border: SelectActive === 'Active1' ? '4px solid #ffcb0b' : '2px solid #d1d5d8', backgroundColor: SelectActive === 'Active1' ? '#fff7d1' : 'transparent' }} className='p-4 h-100 midpoint'>
+                                                    <img src={DefaultTCMenu[0].url || undefined} alt='tc_menu' style={{ width: '100%', height: 250 }} />
+                                                    <Card.Body className='text-center'>
+                                                        <h2 className='mt-3'>{DefaultTCMenu[0].title}</h2>
+                                                        <p className='mt-4'>{DefaultTCMenu[0].description1}</p>
+                                                        <p className='mt-4 mb-4'>{DefaultTCMenu[0].description2}</p>
+                                                        {SelectActive === 'Active1' ? (
+                                                            <Button variant='dark' style={{ width: 100 }} onClick={() => setSelectActive('')}>Cancel</Button>
                                                         ) : (
-                                                            <Button variant='warning' className='midpoint' style={{ width: 100 }} onClick={() => setSelectActive(`Active${i + 2}`)}>Select</Button>
+                                                            <Button variant='warning' style={{ width: 100 }} onClick={() => setSelectActive('Active1')}>Select</Button>
                                                         )}
-                                                    </div>
-                                                </Col>
-                                            </Row>
-                                        ))}
+                                                    </Card.Body>
+                                                </Card>
+                                            </Col>
+                                            {/* RIGHT : Side Cards */}
+                                            <Col md={6}>
+                                                <Row className='gy-3'>
+                                                    {Array.from({ length: 3 }).map((_, i) => (
+                                                        <Card key={i + 2} className='p-3' style={{ border: SelectActive === `Active${i + 2}` ? '4px solid #ffcb0b' : '2px solid #d1d5d8', backgroundColor: SelectActive === `Active${i + 2}` ? '#fff7d1' : 'transparent' }}>
+                                                            <Col md={12} className='mb-3 d-flex'>
+                                                                <Row className='align-items-center'>
+                                                                    <Col md={6}>
+                                                                        <img src={DefaultTCMenu[i + 1].url || undefined} alt='tc_menu' className='img-fluid' style={{ width: 370, height: 190, borderRadius: 15 }} />
+                                                                    </Col>
+                                                                    <Col md={6}>
+                                                                        <h3>{DefaultTCMenu[i + 1].title}</h3>
+                                                                        <p className='text-muted'>{DefaultTCMenu[i + 1].description1}</p>
+                                                                        {SelectActive === `Active${i + 2}` ? (
+                                                                            <Button variant='dark' onClick={() => setSelectActive('')}>Cancel</Button>
+                                                                        ) : (
+                                                                            <Button variant='warning' onClick={() => setSelectActive(`Active${i + 2}`)}>Select</Button>
+                                                                        )}
+                                                                    </Col>
+                                                                </Row>
+                                                            </Col>
+                                                        </Card>
+                                                    ))}
+                                                </Row>
+                                            </Col>
+                                        </Row>
                                     </Col>
-                                </Row>
+
+                                </Col>
                                 <Col md={12} className='mt-3'>
                                     {Preview ? (
                                         <div style={{ border: '2px dashed #d3d9e3', borderRadius: 12, padding: '20px 25px' }}>
@@ -263,9 +279,9 @@ const SettingsTCMenu = () => {
                                     )}
                                 </Col>
                                 <Col md={12} className='mt-2'>
-                                    <Table className='text-center' style={{ width: '100%', backgroundColor: '#fff7d1', border: '3px solid #ffca2c', verticalAlign: 'middle' }}>
+                                    <Table className='text-center' style={{ minWidth: 1300, backgroundColor: '#fff7d1', border: '3px solid #ffca2c', verticalAlign: 'middle' }}>
                                         <thead>
-                                            <tr style={{ background: '#ffc107' }}>
+                                            <tr style={{ background: '#ffc107', verticalAlign: 'middle' }}>
                                                 <th>TC Menu No</th>
                                                 <th>TC Menu Name</th>
                                                 <th>TC Menu Title</th>
@@ -293,7 +309,7 @@ const SettingsTCMenu = () => {
                                                             <Button variant='warning' className='me-2' disabled={row.tc_menu_status === 'Active1' || row.tc_menu_status === 'Active2' || row.tc_menu_status === 'Active3' || row.tc_menu_status === 'Active4'} onClick={() => updatedefaulttcmenu(Number(row.tc_menu_id))}><Check size={18} /></Button>
                                                         )}
                                                         <Button variant='info' className='me-2' onClick={() => OpenModalEdit(Number(row.tc_menu_id), row.tc_menu_title, row.tc_menu_description1, row.tc_menu_description2)}><Pencil size={18} /></Button>
-                                                        <Button variant='dark' disabled={row.tc_menu_status === 'Active1' || row.tc_menu_status === 'Active2' || row.tc_menu_status === 'Active3' || row.tc_menu_status === 'Active4'} onClick={() => deletetcmenu(Number(row.tc_menu_id), row.tc_menu_name)}><Trash2 size={18} /></Button>
+                                                        <Button variant='dark' disabled={row.tc_menu_status === 'Active1' || row.tc_menu_status === 'Active2' || row.tc_menu_status === 'Active3' || row.tc_menu_status === 'Active4'} onClick={() => deletetcmenu(Number(row.tc_menu_id), row.tc_menu_name, row.tc_menu_type)}><Trash2 size={18} /></Button>
                                                     </td>
                                                 </tr>
                                             ))}

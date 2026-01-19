@@ -27,12 +27,20 @@ import Welfare from './page/front/welfare';
 import SnapLearn from './page/front/snaplearn';
 import Calendar from './page/front/calendar';
 import Directory from './page/front/directory';
+import Document from './page/front/document';
+import Announcement from './page/front/announcement';
+import AnnouncementDetail from './page/front/announcement_detail';
 
 // แอดมิน
 import SettingsBanner from './page/back/settings_banner';
 import SettingsMenu from './page/back/settings_menu';
 import SettingsTCMenu from './page/back/settings_tc_menu';
 import SettingsCorporateMenu from './page/back/settings_corporate_menu';
+import SettingsCorporateVision from './page/back/settings_corporate_vision';
+import SettingsSpotLightMenu from './page/back/settings_spotlight_menu';
+import AddNews from './page/back/manage_news';
+import AddDocument from './page/back/add_document';
+import SettingsAnnouncement from './page/back/settings_announcement';
 
 const Main = () => {
     return (
@@ -56,12 +64,20 @@ const Main = () => {
                 <Route path='/snaplearn' element={<SnapLearn />}></Route>
                 <Route path='/calendar' element={<Calendar />}></Route>
                 <Route path='/directory' element={<Directory />}></Route>
+                <Route path='/document' element={<Document />}></Route>
+                <Route path='/announcement' element={<Announcement />}></Route>
+                <Route path='/announcement_detail' element={<AnnouncementDetail />}></Route>
 
                 {/* Admin */}
                 <Route path='/settings_banner' element={<SettingsBanner />}></Route>
                 <Route path='/settings_menu' element={<SettingsMenu />}></Route>
                 <Route path='/settings_tc_menu' element={<SettingsTCMenu />}></Route>
                 <Route path='/settings_corporate_menu' element={<SettingsCorporateMenu />}></Route>
+                <Route path='/settings_corporate_vision' element={<SettingsCorporateVision />}></Route>
+                <Route path='/settings_spotlight_menu' element={<SettingsSpotLightMenu />}></Route>
+                <Route path='/manage_news' element={<AddNews />}></Route>
+                <Route path='/add_document' element={<AddDocument />}></Route>
+                <Route path='/settings_announcement' element={<SettingsAnnouncement />}></Route>
             </Routes>
         </BrowserRouter>
     )

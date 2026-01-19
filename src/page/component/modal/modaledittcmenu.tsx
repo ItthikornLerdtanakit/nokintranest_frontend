@@ -27,6 +27,7 @@ const Modaledittcmenu = (item: ModalItem) => {
             checkvalueinput(tc_menu_title, tc_menu_title.value);
             checkvalueinput(tc_menu_description1, tc_menu_description1.value);
             checkvalueinput(tc_menu_description2, tc_menu_description2.value);
+            alertsmall('warning', 'Please complete all required fields.');
             return;
         }
         const result = await update_edit_tc_menu(TCMenuID, tc_menu_title.value, tc_menu_description1.value, tc_menu_description1.value);

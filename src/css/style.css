@@ -14,8 +14,9 @@
     src: url('./font/NotoSansThai-VariableFont_wdth,wght.ttf');
 }
 
-.table tbody tr td, .table thead tr th {
-  background-color: inherit !important;
+.table tbody tr td,
+.table thead tr th {
+    background-color: inherit !important;
 }
 
 
@@ -31,7 +32,8 @@ body {
     align-items: center;
 }
 
-fieldset, legend {
+fieldset,
+legend {
     all: revert;
     border-radius: 5px;
 }
@@ -47,7 +49,7 @@ fieldset, legend {
 }
 
 .logonokair {
-    height: 60px;
+    height: 50px;
 }
 
 .welcome-btn {
@@ -144,6 +146,53 @@ fieldset, legend {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     background-color: white;
 }
+
+.table-header,
+.table-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    min-height: 32px;
+    /* อ้างอิงความสูงจากช่องแรก */
+    padding: 0;
+}
+
+.table-header>div,
+.table-row>div {
+    display: flex;
+    align-items: center;
+    /* จัดข้อความกลางแนวตั้งเหมือนกันทุกช่อง */
+    height: 32px;
+    /* บังคับให้ทุกช่องสูงเท่ากัน */
+}
+
+.table-header {
+    font-weight: bold;
+    font-size: 16px;
+    border-bottom: 2px solid #ddd;
+}
+
+.table-row {
+    font-size: 18px;
+    border-bottom: 1px solid #ddd;
+}
+
+.muted-lines {
+    padding: 0;
+}
+
+.muted-lines div {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.table-header>div:nth-child(4),
+.table-row>div:nth-child(4) {
+    justify-content: center;
+    white-space: nowrap;
+}
+
 
 @media screen and (max-width: 1600px) {
     .page-scale {

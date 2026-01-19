@@ -96,10 +96,10 @@ const SettingsBanner = () => {
         }
     }
 
-    const deletebanner = async (banner_id: number, banner_name: string) => {
+    const deletebanner = async (banner_id: number, banner_name: string, banner_type: string) => {
         const response = await alertquestion(`Do you want to delete ${banner_name} ?`);
         if (response.isConfirmed) {
-            const result = await delete_banner(banner_id, banner_name);
+            const result = await delete_banner(banner_id, banner_name, banner_type);
             if (result === 'success') {
                 alertsmall('success', 'Delete Banner Image Successfully.');
                 get_database();
@@ -113,19 +113,19 @@ const SettingsBanner = () => {
         <div className='d-flex'>
             <Sidebar page={1} />
             <Container fluid className='py-4 content flex-grow-1'>
-                <div className='title-section' style={{ fontSize: 26 }}>Settings Banner Page</div>
+                <div className='title-section' style={{ fontSize: 26 }}>Settings Banner Home Page</div>
                 <Row className='mt-4'>
                     <Col md={12}>
                         <Row>
                             <div className='mt-2'>
                                 <Col md={12}>
-                                    <img src={DefaultBanner} alt='banner' style={{ width: '100%' }} />
+                                    <img src={DefaultBanner || undefined} alt='banner' style={{ width: '100%', height: 250 }} />
                                 </Col>
                                 <Col md={12} className='mt-3'>
                                     {Preview ? (
                                         <div style={{ border: '2px dashed #d3d9e3', borderRadius: 12, padding: '20px 25px' }}>
                                             <h4 className='mb-3' style={{ top: 15, left: 20, fontWeight: 600, margin: 0 }}>Upload Image</h4>
-                                            <img src={Preview} alt='banner' style={{ width: '100%' }} />
+                                            <img src={Preview} alt='banner' style={{ width: 1700, height: 250 }} />
                                             <Row>
                                                 <h4>Detail Image</h4>
                                                 <Col md={8} className='d-flex align-items-center gap-2'>
@@ -170,7 +170,7 @@ const SettingsBanner = () => {
                                 <Col md={12} className='mt-2'>
                                     <Table className='text-center' style={{ width: '100%', backgroundColor: '#fff7d1', border: '3px solid #ffca2c', verticalAlign: 'middle' }}>
                                         <thead>
-                                            <tr style={{ background: '#ffc107' }}>
+                                            <tr style={{ background: '#ffc107', verticalAlign: 'middle' }}>
                                                 <th>Banner No</th>
                                                 <th>Banner Name</th>
                                                 <th>Banner Size</th>
@@ -189,7 +189,7 @@ const SettingsBanner = () => {
                                                     <td>{row.banner_created_at}</td>
                                                     <td>
                                                         <Button variant='warning' className='me-2' disabled={row.banner_status === 'Active'} onClick={() => updatedefaultbanner(Number(row.banner_id))}><Check size={18} /></Button>
-                                                        <Button variant='dark' disabled={row.banner_id === 1 || row.banner_status === 'Active'} onClick={() => deletebanner(Number(row.banner_id), row.banner_name)}><Trash2 size={18} /></Button>
+                                                        <Button variant='dark' disabled={row.banner_id === 1 || row.banner_status === 'Active'} onClick={() => deletebanner(Number(row.banner_id), row.banner_name, row.banner_type)}><Trash2 size={18} /></Button>
                                                     </td>
                                                 </tr>
                                             ))}

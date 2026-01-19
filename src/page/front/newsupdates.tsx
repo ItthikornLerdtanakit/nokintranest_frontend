@@ -1,12 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
+import type { NewsItem } from '../component/interfaces';
+
 import Navbars from '../component/navbar';
 import Footer from '../component/footer';
+import { get_news, get_images_news } from '../component/connectdatabase';
 
 import { FaChevronLeft } from 'react-icons/fa6';
 
@@ -15,7 +18,25 @@ const NewsUpdates = () => {
 
     useEffect(() => {
         document.title = 'News Updates';
+        get_database();
     }, []);
+
+    const [News, setNews] = useState<NewsItem[]>([]);
+    const [GetImage, setGetImage] = useState<Record<number, string | null>>({});
+    const get_database = async () => {
+        const result_news = await get_news();
+        setNews(result_news);
+        const image = await Promise.all(
+            result_news.map(async (item: NewsItem) => {
+                const images = await get_images_news(item.news_id!);
+                return { id: item.news_id!, firstImage: images?.[0] || null };
+            })
+        ).then(results =>
+            results.reduce((acc, cur) => { acc[cur.id] = cur.firstImage; return acc; }, {} as Record<number, string | null>)
+        );
+        setGetImage(image);
+
+    }
 
     return (
         <Container fluid className='d-flex flex-column' style={{ height: '100vh' }}>
@@ -35,126 +56,40 @@ const NewsUpdates = () => {
                     <Row className='mt-5'>
                         <Col md={12}>
                             <Row className='midpoint justify-content-center mx-auto'>
-                                <Col md={3} className='text-center mb-3' style={{ cursor: 'pointer' }} onClick={() => navigate('/news')}>
-                                    <div style={{ backgroundColor: '#e4dcd1', padding: 35, minHeight: 750 }}>
-                                        <img src='https://placehold.co/300x300' alt='banner' className='img-fluid' />
-                                        <div className='mt-4' style={{ textAlign: 'left' }}>
-                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ</p>
-                                            <span style={{ color: '#121212' }}>เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย</span>
-                                        </div>
+                                {News.slice(-4).length === 0 ? (
+                                    <div className='midpoint mt-5'>
+                                        <p style={{ fontSize: 30, fontWeight: 500 }}>No news available.</p>
                                     </div>
-                                </Col>
-                                <Col md={3} className='text-center mb-3'>
-                                    <div style={{ backgroundColor: '#e4dcd1', padding: 35, minHeight: 750 }}>
-                                        <img src='https://placehold.co/300x300' alt='banner' className='img-fluid' />
-                                        <div className='mt-4' style={{ textAlign: 'left' }}>
-                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ</p>
-                                            <span style={{ color: '#121212' }}>เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย</span>
-                                        </div>
-                                    </div>
-                                </Col>
-                                <Col md={3} className='text-center mb-3'>
-                                    <div style={{ backgroundColor: '#e4dcd1', padding: 35, minHeight: 750 }}>
-                                        <img src='https://placehold.co/300x300' alt='banner' className='img-fluid' />
-                                        <div className='mt-4' style={{ textAlign: 'left' }}>
-                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ</p>
-                                            <span style={{ color: '#121212' }}>เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย</span>
-                                        </div>
-                                    </div>
-                                </Col>
-                                <Col md={3} className='text-center mb-3'>
-                                    <div style={{ backgroundColor: '#e4dcd1', padding: 35, minHeight: 750 }}>
-                                        <img src='https://placehold.co/300x300' alt='banner' className='img-fluid' />
-                                        <div className='mt-4' style={{ textAlign: 'left' }}>
-                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ</p>
-                                            <span style={{ color: '#121212' }}>เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย</span>
-                                        </div>
-                                    </div>
-                                </Col>
+                                ) : (
+                                    News.slice(-4)?.map((item, index) => (
+                                        <Col md={3} key={index + 1} className='text-center mb-3' style={{ cursor: 'pointer' }} onClick={() => navigate('/news', { state: item })}>
+                                            <div style={{ backgroundColor: '#e4dcd1', padding: 35, minHeight: 750 }}>
+                                                <img src={GetImage[item.news_id!] || undefined} alt='banner' className='img-fluid' style={{ width: 280 }} />
+                                                <div className='mt-4' style={{ textAlign: 'left' }}>
+                                                    <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>{item.news_title}</p>
+                                                    <p style={{ color: '#121212' }}>{item.news_content.split('\n')[0]}</p>
+                                                </div>
+                                            </div>
+                                        </Col>
+                                    ))
+                                )}
                             </Row>
                         </Col>
                     </Row>
                     <Row className='mt-5 mx-auto' style={{ maxWidth: 1800 }}>
-                        <Col md={12} className='mb-3'>
-                            <Row className='mx-auto align-items-center' style={{ backgroundColor: '#e4dcd1' }}>
-                                <Col md='auto' className='p-2 ms-2'>
-                                    <img src='https://placehold.co/100x100' alt='banner' className='img-fluid' />
-                                </Col>
-                                <Col md={10}>
-                                    <div style={{ fontSize: 20, color: '#4f2f17', fontWeight: 600 }}>
-                                        สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ
-                                    </div>
-                                    <div style={{ color: '#121212' }}>
-                                        เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว
-                                        โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย
-                                    </div>
-                                </Col>
-                            </Row>
-                        </Col>
-                        <Col md={12} className='mb-3'>
-                            <Row className='mx-auto align-items-center' style={{ backgroundColor: '#e4dcd1' }}>
-                                <Col md='auto' className='p-2 ms-2'>
-                                    <img src='https://placehold.co/100x100' alt='banner' className='img-fluid' />
-                                </Col>
-                                <Col md={10}>
-                                    <div style={{ fontSize: 20, color: '#4f2f17', fontWeight: 600 }}>
-                                        สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ
-                                    </div>
-                                    <div style={{ color: '#121212' }}>
-                                        เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว
-                                        โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย
-                                    </div>
-                                </Col>
-                            </Row>
-                        </Col>
-                        <Col md={12} className='mb-3'>
-                            <Row className='mx-auto align-items-center' style={{ backgroundColor: '#e4dcd1' }}>
-                                <Col md='auto' className='p-2 ms-2'>
-                                    <img src='https://placehold.co/100x100' alt='banner' className='img-fluid' />
-                                </Col>
-                                <Col md={10}>
-                                    <div style={{ fontSize: 20, color: '#4f2f17', fontWeight: 600 }}>
-                                        สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ
-                                    </div>
-                                    <div style={{ color: '#121212' }}>
-                                        เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว
-                                        โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย
-                                    </div>
-                                </Col>
-                            </Row>
-                        </Col>
-                        <Col md={12} className='mb-3'>
-                            <Row className='mx-auto align-items-center' style={{ backgroundColor: '#e4dcd1' }}>
-                                <Col md='auto' className='p-2 ms-2'>
-                                    <img src='https://placehold.co/100x100' alt='banner' className='img-fluid' />
-                                </Col>
-                                <Col md={10}>
-                                    <div style={{ fontSize: 20, color: '#4f2f17', fontWeight: 600 }}>
-                                        สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ
-                                    </div>
-                                    <div style={{ color: '#121212' }}>
-                                        เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว
-                                        โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย
-                                    </div>
-                                </Col>
-                            </Row>
-                        </Col>
-                        <Col md={12} className='mb-3'>
-                            <Row className='mx-auto align-items-center' style={{ backgroundColor: '#e4dcd1' }}>
-                                <Col md='auto' className='p-2 ms-2'>
-                                    <img src='https://placehold.co/100x100' alt='banner' className='img-fluid' />
-                                </Col>
-                                <Col md={10}>
-                                    <div style={{ fontSize: 20, color: '#4f2f17', fontWeight: 600 }}>
-                                        สายการบินนกแอร์ เปิดเที่ยวบิน ดอนเมือง - น่าน อย่างเป็นทางการ
-                                    </div>
-                                    <div style={{ color: '#121212' }}>
-                                        เพื่อส่งเสริมการท่องเที่ยวในภาคเหนือและเพิ่มการเดินทางระหว่างเมืองท่องเที่ยว
-                                        โดยในช่วงไฮซีซัน นกแอร์คาดว่าจะช่วยกระตุ้นเศรษฐกิจท้องถิ่นของจังหวัดน่านอีกด้วย
-                                    </div>
-                                </Col>
-                            </Row>
-                        </Col>
+                        {News.slice(-5, -4)?.map((item, index) => (
+                            <Col key={index + 1} md={12} className='mb-3' onClick={() => navigate('/news', { state: item })}>
+                                <Row className='mx-auto align-items-center' style={{ backgroundColor: '#e4dcd1' }}>
+                                    <Col md='auto' className='p-2 ms-2'>
+                                        <img src={GetImage[item.news_id!] || undefined} alt='banner' className='img-fluid' style={{ width: 80 }} />
+                                    </Col>
+                                    <Col md={10}>
+                                        <div style={{ fontSize: 20, color: '#4f2f17', fontWeight: 600 }}>{item.news_title}</div>
+                                        <div style={{ color: '#121212' }}>{item.news_content.split('\n')[0]}</div>
+                                    </Col>
+                                </Row>
+                            </Col>
+                        ))}
                     </Row>
                 </div>
             </div>
