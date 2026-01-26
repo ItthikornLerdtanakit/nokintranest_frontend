@@ -82,10 +82,10 @@ const AddDocument = () => {
         }
     }
 
-    const deletedocument = async (document_id: number, document_name: string) => {
-        const response = await alertquestion(`Do you want to delete ${document_name} ?`);
+    const deletedocument = async (document_id: number, document_filename: string) => {
+        const response = await alertquestion(`Do you want to delete ${document_filename} ?`);
         if (response.isConfirmed) {
-            const result = await delete_document(document_id, document_name);
+            const result = await delete_document(document_id, document_filename);
             if (result === 'success') {
                 alertsmall('success', 'Delete File Successfully.');
                 get_database();
@@ -109,7 +109,7 @@ const AddDocument = () => {
 
     return (
         <div className='d-flex'>
-            <Sidebar page={8} />
+            <Sidebar page={9} />
             <Container fluid className='py-4 content flex-grow-1'>
                 <div className='title-section' style={{ fontSize: 26 }}>Add File Document Page</div>
                 <Row className='mt-4'>

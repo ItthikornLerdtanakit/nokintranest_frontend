@@ -27,7 +27,7 @@ const Modaleditdocument = (item: ModalItem) => {
             alertsmall('warning', 'Please complete all required fields.');
             return;
         }
-        const result = await update_edit_document(DocumentID, document_number.value, document_name.value);
+        const result = await update_edit_document(DocumentID, document_number.value, document_name.value, 'Itthikorn Lerdtanakit');
         if (result === 'success') {
             handleCloseModal();
             alertsmall('success', 'Update Document Detail Successfully.');

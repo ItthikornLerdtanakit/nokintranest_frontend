@@ -48,8 +48,8 @@ const Welfare = () => {
                                     <div style={{ background: 'linear-gradient(180deg, #ffda6a, #fff7de)', padding: 20, minHeight: 450, borderRadius: 25 }}>
                                         <img src='https://placehold.co/500x300' alt='banner' className='img-fluid' style={{ borderRadius: 25 }} />
                                         <div className='mt-4' style={{ textAlign: 'left' }}>
-                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>ประกันสังคม</p>
-                                            <span style={{ color: '#121212' }}>ระบบการคุ้มครองทางสังคมที่รัฐจัดตั้งขึ้นเพื่อสร้างหลักประกันในการดำรงชีวิตและรายได้แก่ผู้ทำงาน โดยผู้ประกันตน (นายจ้าง/ลูกจ้าง/อาชีพอิสระ) จะจ่ายเงินสมทบเข้ากองทุนประกันสังคม เพื่อรับสิทธิประโยชน์ทดแทนเมื่อประสบเหตุการณ์ไม่คาดฝัน</span>
+                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>-</p>
+                                            <span style={{ color: '#121212' }}>-</span>
                                         </div>
                                     </div>
                                 </Col>
@@ -57,8 +57,8 @@ const Welfare = () => {
                                     <div style={{ background: 'linear-gradient(180deg, #ffda6a, #fff7de)', padding: 20, minHeight: 450, borderRadius: 25 }}>
                                         <img src='https://placehold.co/500x300' alt='banner' className='img-fluid' style={{ borderRadius: 25 }} />
                                         <div className='mt-4' style={{ textAlign: 'left' }}>
-                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>ประกันสังคม</p>
-                                            <span style={{ color: '#121212' }}>ระบบการคุ้มครองทางสังคมที่รัฐจัดตั้งขึ้นเพื่อสร้างหลักประกันในการดำรงชีวิตและรายได้แก่ผู้ทำงาน โดยผู้ประกันตน (นายจ้าง/ลูกจ้าง/อาชีพอิสระ) จะจ่ายเงินสมทบเข้ากองทุนประกันสังคม เพื่อรับสิทธิประโยชน์ทดแทนเมื่อประสบเหตุการณ์ไม่คาดฝัน</span>
+                                            <p style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>-</p>
+                                            <span style={{ color: '#121212' }}>-</span>
                                         </div>
                                     </div>
                                 </Col>

@@ -38,6 +38,10 @@
     text-transform: uppercase;
 }
 
+.nav-link {
+    font-size: 16px;
+}
+
 .content {
     padding: 2rem;
     flex: 1;

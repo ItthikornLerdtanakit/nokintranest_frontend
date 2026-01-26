@@ -17,12 +17,8 @@ import CorporateVision from './page/front/corporate_vision';
 import Spotlight from './page/front/spotlight';
 import NewsUpdates from './page/front/newsupdates';
 import News from './page/front/news';
-import SpotlightServicemind from './page/front/spotlight_servicemind';
-import SpotlightServicemindView from './page/front/spotlight_servicemind_view';
-import SpotlightTeamwork from './page/front/spotlight_teamwork';
-import SpotlightTeamworkView from './page/front/spotlight_teamwork_view';
-import SpotlightDedication from './page/front/spotlight_dedication';
-import SpotlightDedicationView from './page/front/spotlight_dedication_view';
+import SpotlightEmployee from './page/front/spotlight_employee';
+import SpotlightEmployeeView from './page/front/spotlight_employee_view';
 import Welfare from './page/front/welfare';
 import SnapLearn from './page/front/snaplearn';
 import Calendar from './page/front/calendar';
@@ -38,9 +34,11 @@ import SettingsTCMenu from './page/back/settings_tc_menu';
 import SettingsCorporateMenu from './page/back/settings_corporate_menu';
 import SettingsCorporateVision from './page/back/settings_corporate_vision';
 import SettingsSpotLightMenu from './page/back/settings_spotlight_menu';
-import AddNews from './page/back/manage_news';
+import EmployeeSpotLight from './page/back/employee_spotlight';
+import ManageNews from './page/back/manage_news';
 import AddDocument from './page/back/add_document';
-import SettingsAnnouncement from './page/back/settings_announcement';
+import AddAnnouncement from './page/back/add_announcement';
+import ManageCalendar from './page/back/manage_calendar';
 
 const Main = () => {
     return (
@@ -54,12 +52,8 @@ const Main = () => {
                 <Route path='/spotlight' element={<Spotlight />}></Route>
                 <Route path='/newsupdates' element={<NewsUpdates />}></Route>
                 <Route path='/news' element={<News />}></Route>
-                <Route path='/spotlight_servicemind' element={<SpotlightServicemind />}></Route>
-                <Route path='/spotlight_servicemind_view' element={<SpotlightServicemindView />}></Route>
-                <Route path='/spotlight_teamwork' element={<SpotlightTeamwork />}></Route>
-                <Route path='/spotlight_teamwork_view' element={<SpotlightTeamworkView />}></Route>
-                <Route path='/spotlight_dedication' element={<SpotlightDedication />}></Route>
-                <Route path='/spotlight_dedication_view' element={<SpotlightDedicationView />}></Route>
+                <Route path='/spotlight_employee' element={<SpotlightEmployee />}></Route>
+                <Route path='/spotlight_employee_view' element={<SpotlightEmployeeView />}></Route>
                 <Route path='/welfare' element={<Welfare />}></Route>
                 <Route path='/snaplearn' element={<SnapLearn />}></Route>
                 <Route path='/calendar' element={<Calendar />}></Route>
@@ -75,9 +69,11 @@ const Main = () => {
                 <Route path='/settings_corporate_menu' element={<SettingsCorporateMenu />}></Route>
                 <Route path='/settings_corporate_vision' element={<SettingsCorporateVision />}></Route>
                 <Route path='/settings_spotlight_menu' element={<SettingsSpotLightMenu />}></Route>
-                <Route path='/manage_news' element={<AddNews />}></Route>
+                <Route path='/employee_spotlight' element={<EmployeeSpotLight />}></Route>
+                <Route path='/manage_news' element={<ManageNews />}></Route>
                 <Route path='/add_document' element={<AddDocument />}></Route>
-                <Route path='/settings_announcement' element={<SettingsAnnouncement />}></Route>
+                <Route path='/add_announcement' element={<AddAnnouncement />}></Route>
+                <Route path='/manage_calendar' element={<ManageCalendar />}></Route>
             </Routes>
         </BrowserRouter>
     )

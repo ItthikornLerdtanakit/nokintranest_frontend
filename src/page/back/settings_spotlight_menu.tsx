@@ -34,7 +34,7 @@ const SettingsSpotLightMenu = () => {
             const updatedSpotLightMenu: any[] = [];
             for (let i = 0; i < 3; i++) {
                 const findactive = result.find((m: SpotLightMenuItem) => m.spotlight_menu_status === `Active${i + 1}`)!;
-                const url = findactive.spotlight_menu_type === 'link' ? findactive.spotlight_menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/spotlight_menu/' + findactive.spotlight_menu_name;
+                const url = findactive.spotlight_menu_type === 'link' ? findactive.spotlight_menu_name : import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_SPOTLIGHT_MENU + findactive.spotlight_menu_name;
                 updatedSpotLightMenu.push({
                     button: findactive.spotlight_menu_button,
                     url: url

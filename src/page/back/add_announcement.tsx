@@ -18,9 +18,9 @@ import Modaleditannouncement from '../component/modal/modaleditannouncement';
 
 import { Upload, Check, X, FileImage, HardDrive, FileType, Trash2, Pencil } from 'lucide-react';
 
-const SettingsAnnouncement = () => {
+const AddAnnouncement = () => {
     useEffect(() => {
-        document.title = 'Settings Announcement';
+        document.title = 'Add Announcement';
         get_database();
     }, [])
 
@@ -113,9 +113,9 @@ const SettingsAnnouncement = () => {
 
     return (
         <div className='d-flex'>
-            <Sidebar page={9} />
+            <Sidebar page={10} />
             <Container fluid className='py-4 content flex-grow-1'>
-                <div className='title-section' style={{ fontSize: 26 }}>Settings Announcement Home Page</div>
+                <div className='title-section' style={{ fontSize: 26 }}>Add Announcement Home Page</div>
                 <Row className='mt-4'>
                     <Col md={12}>
                         <Row>
@@ -125,7 +125,7 @@ const SettingsAnnouncement = () => {
                                         <div key={i + 1} className='text-center mb-3' style={{ width: 300 }}>
                                             <div style={{ backgroundColor: '#ffeda5', padding: 35, minHeight: 500 }}>
                                                 <div className='midpoint'>
-                                                    <img src={import.meta.env.VITE_IPADDRESS + '/uploads/announcement/' + item.announcement_name} alt='announcement' onLoad={(e: React.SyntheticEvent<HTMLImageElement>) => { const img = e.currentTarget; if (img.naturalHeight > img.naturalWidth) { img.style.height = '200px'; img.style.width = 'auto'; } else { img.style.width = '100%'; img.style.height = 'auto'; }}} style={{ maxWidth: 400, maxHeight: 200, objectFit: 'cover', borderRadius: 8, display: 'block' }} />
+                                                    <img src={import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_ANNOUNCEMENT + item.announcement_name} alt='announcement' onLoad={(e: React.SyntheticEvent<HTMLImageElement>) => { const img = e.currentTarget; if (img.naturalHeight > img.naturalWidth) { img.style.height = '200px'; img.style.width = 'auto'; } else { img.style.width = '100%'; img.style.height = 'auto'; }}} style={{ maxWidth: 400, maxHeight: 200, objectFit: 'cover', borderRadius: 8, display: 'block' }} />
                                                 </div>
                                                 <div className='mt-4' style={{ textAlign: 'left' }}>
                                                     <p style={{ fontSize: 24, color: '#4f2f17', fontWeight: 600 }}>{item.announcement_title}</p>
@@ -234,4 +234,4 @@ const SettingsAnnouncement = () => {
     )
 }
 
-export default SettingsAnnouncement;
+export default AddAnnouncement;

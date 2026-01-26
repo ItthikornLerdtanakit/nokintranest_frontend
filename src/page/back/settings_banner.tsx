@@ -31,7 +31,7 @@ const SettingsBanner = () => {
         if (findactive.banner_type === 'link') {
             setDefaultBanner(findactive.banner_name);
         } else {
-            setDefaultBanner(import.meta.env.VITE_IPADDRESS + '/uploads/banner/' + findactive.banner_name);
+            setDefaultBanner(import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_BANNER + findactive.banner_name);
         }
     }
 
@@ -43,7 +43,7 @@ const SettingsBanner = () => {
     const [CurrentNumberPage, setCurrentNumberPage] = useState(1);
     const StartIndex = (CurrentNumberPage - 1) * 4;
     const EndIndex = StartIndex + 4;
-    const FilterBanner= Banner.slice(StartIndex, EndIndex);
+    const FilterBanner = Banner.slice(StartIndex, EndIndex);
 
     const SelectImage = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];

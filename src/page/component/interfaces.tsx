@@ -81,6 +81,18 @@ export interface SpotLightMenuItem {
     spotlight_menu_created_at: string;
 }
 
+export interface SpotLightItem {
+    spotlight_id: number;
+    spotlight_code: string;
+    spotlight_name: string;
+    spotlight_position: string;
+    spotlight_department: string;
+    spotlight_type: string;
+    spotlight_image: string;
+    spotlight_story: string;
+    spotlight_created_at: string;
+}
+
 export interface NewsItem {
     news_id?: number;
     news_title: string;
@@ -133,6 +145,34 @@ export interface EmployeeItem {
     employee_annotation: string;
     employee_startdate: string;
     employee_enddate: string;
+}
+
+export interface CalendarItem {
+    title: string;
+    start: string;
+    allDay: boolean;
+    end: string;
+    backgroundColor: string;
+}
+
+export interface SnapLearnItem {
+    snaplearn_id: string;
+    snaplearn_title: string;
+    snaplearn_type: string;
+    snaplearn_allday: number;
+    snaplearn_datestart: string;
+    snaplearn_dateend: string;
+    snaplearn_datestart_show: string;
+    snaplearn_dateend_show: string;
+    snaplearn_date: string;
+    snaplearn_datefull: string;
+    snaplearn_timestart_edit: string;
+    snaplearn_timeend_edit: string;
+    snaplearn_venue: string;
+    snaplearn_detail: string;
+    snaplearn_image: string;
+    snaplearn_color: string;
+    snaplearn_created_at: string;
 }
 
 export interface EmployeeWithDepartment extends EmployeeItem, DepartmentItem { }

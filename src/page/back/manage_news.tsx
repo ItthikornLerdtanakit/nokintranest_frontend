@@ -198,7 +198,7 @@ const AddNews = () => {
 
     return (
         <div className='d-flex'>
-            <Sidebar page={7} />
+            <Sidebar page={8} />
             {Page === 'one' && (
                 <Container fluid className='py-4 content flex-grow-1'>
                     <div className='title-section' style={{ fontSize: 26 }}>Manage News Page</div>

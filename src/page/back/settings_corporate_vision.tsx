@@ -36,7 +36,7 @@ const SettingsCorporateVision = () => {
             if (findactive.corporate_vision_type === 'link') {
                 url = findactive.corporate_vision_name;
             } else {
-                url = import.meta.env.VITE_IPADDRESS + '/uploads/corporate_vision/' + findactive.corporate_vision_name;
+                url = import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_CORPORATE_VISION + findactive.corporate_vision_name;
             }
             updatedCorporateVision.push({
                 url: url,

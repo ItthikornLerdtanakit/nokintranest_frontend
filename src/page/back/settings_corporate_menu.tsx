@@ -34,7 +34,7 @@ const SettingsCorporateMenu = () => {
             const updatedCorporateMenu: any[] = [];
             for (let i = 0; i < 3; i++) {
                 const findactive = result.find((c: CorporateMenuItem) => c.corporate_menu_status === `Active${i + 1}`)!;
-                const url = findactive.corporate_menu_type === 'link' ? findactive.corporate_menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/corporate_menu/' + findactive.corporate_menu_name;
+                const url = findactive.corporate_menu_type === 'link' ? findactive.corporate_menu_name : import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_CORPORATE_MENU + findactive.corporate_menu_name;
                 updatedCorporateMenu.push({
                     url: url,
                     button: findactive.corporate_menu_button,

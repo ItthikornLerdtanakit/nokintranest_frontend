@@ -30,7 +30,7 @@ const NewsUpdates = () => {
         setCount(20 - result.length);
     }
     const downloadfile = (filename: string) => {
-        const url = import.meta.env.VITE_IPADDRESS + '/uploads/document/' + filename;
+        const url = import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_DOCUMENT + filename;
         const a = document.createElement('a');
         a.href = url;
         a.download = filename;

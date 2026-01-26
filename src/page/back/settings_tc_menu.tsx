@@ -35,7 +35,7 @@ const SettingsTCMenu = () => {
             const updatedTCMenu: any[] = [];
             for (let i = 0; i < 4; i++) {
                 const findactive = result.find((c: TCMenuItem) => c.tc_menu_status === `Active${i + 1}`)!;
-                const url = findactive.tc_menu_type === 'link' ? findactive.tc_menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/tc_menu/' + findactive.tc_menu_name;
+                const url = findactive.tc_menu_type === 'link' ? findactive.tc_menu_name : import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_TC_MENU + findactive.tc_menu_name;
                 updatedTCMenu.push({
                     url: url,
                     title: findactive.tc_menu_title,

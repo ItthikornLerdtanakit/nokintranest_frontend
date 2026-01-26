@@ -52,9 +52,9 @@ const NewsUpdates = () => {
                                 ) : (
                                     Announcement.slice(-4).reverse()?.map((item, index) => (
                                         <div key={index + 1} className='mb-3' style={{ width: 350 }}>
-                                            <button className='buttonnone d-flex flex-column' style={{ backgroundColor: '#ffeda5', padding: 35, minHeight: 450 }} onClick={() => navigate('/announcement_detail', { state: import.meta.env.VITE_IPADDRESS + '/uploads/announcement/' + item.announcement_name })}>
+                                            <button className='buttonnone d-flex flex-column' style={{ backgroundColor: '#ffeda5', padding: 35, minHeight: 450 }} onClick={() => navigate('/announcement_detail', { state: import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_ANNOUNCEMENT + item.announcement_name })}>
                                                 <div className='midpoint'>
-                                                    <img src={import.meta.env.VITE_IPADDRESS + '/uploads/announcement/' + item.announcement_name} alt='announcement' onLoad={(e: React.SyntheticEvent<HTMLImageElement>) => { const img = e.currentTarget; if (img.naturalHeight > img.naturalWidth) { img.style.height = '200px'; img.style.width = 'auto'; } else { img.style.width = '100%'; img.style.height = 'auto'; }}} style={{ maxWidth: 400, maxHeight: 200, objectFit: 'cover', borderRadius: 8, display: 'block' }} />
+                                                    <img src={import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_ANNOUNCEMENT + item.announcement_name} alt='announcement' onLoad={(e: React.SyntheticEvent<HTMLImageElement>) => { const img = e.currentTarget; if (img.naturalHeight > img.naturalWidth) { img.style.height = '200px'; img.style.width = 'auto'; } else { img.style.width = '100%'; img.style.height = 'auto'; }}} style={{ maxWidth: 400, maxHeight: 200, objectFit: 'cover', borderRadius: 8, display: 'block' }} />
                                                 </div>
                                                 <div className='mt-4' style={{ textAlign: 'left' }}>
                                                     <p style={{ fontSize: 24, color: '#4f2f17', fontWeight: 600 }}>{item.announcement_title}</p>
@@ -68,11 +68,11 @@ const NewsUpdates = () => {
                     </Row>
                     <Row className='mt-5 mx-auto' style={{ maxWidth: 1800 }}>
                         {Announcement.slice(-5, -4)?.map((item, index) => (
-                           <button key={index + 1} className='buttonnone' onClick={() => navigate('/announcement_detail', { state: import.meta.env.VITE_IPADDRESS + '/uploads/announcement/' + item.announcement_name })}>
+                           <button key={index + 1} className='buttonnone' onClick={() => navigate('/announcement_detail', { state: import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_ANNOUNCEMENT + item.announcement_name })}>
                                  <Col md={12} className='mb-3'>
                                     <Row className='mx-auto align-items-center' style={{ backgroundColor: '#ffeda5' }}>
                                         <Col md='auto' className='p-2 ms-2'>
-                                            <img src={import.meta.env.VITE_IPADDRESS + '/uploads/announcement/' + item.announcement_name} alt='banner' className='img-fluid' style={{ width: 80, height: 80 }} />
+                                            <img src={import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_ANNOUNCEMENT + item.announcement_name} alt='banner' className='img-fluid' style={{ width: 80, height: 80 }} />
                                         </Col>
                                         <Col md={10} style={{ display: 'flex', justifyContent: 'flex-start' }}>
                                             <div style={{ fontSize: 26, color: '#4f2f17', fontWeight: 600 }}>{item.announcement_title}</div>

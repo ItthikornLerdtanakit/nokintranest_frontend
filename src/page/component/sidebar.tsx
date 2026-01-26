@@ -10,7 +10,8 @@ import logo from '../../assets/image/logofull.png';
 import { BsBoxArrowRight } from 'react-icons/bs';
 import { IoMdSettings } from 'react-icons/io';
 import { AiOutlineFileAdd } from 'react-icons/ai';
-import { FaRegNewspaper } from 'react-icons/fa';
+import { FaRegNewspaper, FaRegCalendarPlus } from 'react-icons/fa';
+import { TfiAnnouncement } from 'react-icons/tfi';
 
 interface NumberItem {
     page: number;
@@ -77,12 +78,16 @@ const Sidebar = (item: NumberItem) => {
 
                         <li className='section-title' style={{ color: 'black' }}>Settings Spotlight Page</li>
                         <li><a className={'nav-link' + nav_active(page, 6)} href='/settings_spotlight_menu'><span className='me-2'><IoMdSettings /></span>Settings Spotlight Menu</a></li>
+                        <li><a className={'nav-link' + nav_active(page, 7)} href='/employee_spotlight'><span className='me-2'><IoMdSettings /></span>Employee Spotlight</a></li>
 
                         <li className='section-title' style={{ color: 'black' }}>Settings Other Page</li>
-                        <li><a className={'nav-link' + nav_active(page, 7)} href='/manage_news'><span className='me-2'><FaRegNewspaper size={22} /></span>Manage News</a></li>
-                        <li><a className={'nav-link' + nav_active(page, 8)} href='/add_document'><span className='me-2'><AiOutlineFileAdd size={22} /></span>Add Document</a></li>
-                        <li><a className={'nav-link' + nav_active(page, 9)} href='/settings_announcement'><span className='me-2'><IoMdSettings /></span>Settings Announcement</a></li>
+                        <li><a className={'nav-link' + nav_active(page, 8)} href='/manage_news'><span className='me-2'><FaRegNewspaper size={22} /></span>Manage News</a></li>
+                        <li><a className={'nav-link' + nav_active(page, 9)} href='/add_document'><span className='me-2'><AiOutlineFileAdd size={22} /></span>Add Document</a></li>
+                        <li><a className={'nav-link' + nav_active(page, 10)} href='/add_announcement'><span className='me-2'><TfiAnnouncement /></span>Add Announcement</a></li>
                     
+                        <li className='section-title' style={{ color: 'black' }}>Settings Calendar</li>
+                        <li><a className={'nav-link' + nav_active(page, 11)} href='/manage_calendar'><span className='me-2'><FaRegCalendarPlus /></span>Manage Calendar</a></li>
+
                     </ul>
                     <hr className='bg-light' />
                     <Button variant='dark' className='w-100 d-flex align-items-center justify-content-center mb-3' onClick={() => { alertlogout(logout); }}><BsBoxArrowRight className='me-2' />Logout</Button>

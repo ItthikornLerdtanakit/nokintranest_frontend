@@ -30,7 +30,7 @@ const Spotlight = () => {
             const updatedSpotLightMenu: any[] = [];
             for (let i = 0; i < 3; i++) {
                 const findactive = result.find((m: SpotLightMenuItem) => m.spotlight_menu_status === `Active${i + 1}`)!;
-                const url = findactive.spotlight_menu_type === 'link' ? findactive.spotlight_menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/spotlight_menu/' + findactive.spotlight_menu_name;
+                const url = findactive.spotlight_menu_type === 'link' ? findactive.spotlight_menu_name : import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_SPOTLIGHT_MENU + findactive.spotlight_menu_name;
                 updatedSpotLightMenu.push({
                     button: findactive.spotlight_menu_button,
                     redirect: findactive.spotlight_menu_redirect,
@@ -70,7 +70,7 @@ const Spotlight = () => {
                                 <Col key={index + 1} md={4} className='text-center mb-3'>
                                     <img src={item.url} alt='banner' className='img-fluid' style={{ borderRadius: 25 }} />
                                     <div className='midpoint'>
-                                        <button className='btn mt-3' style={{ height: 70, width: 400, backgroundColor: '#ffeda5', fontSize: 20 }} onClick={() => navigate('/spotlight_' + item.redirect)}>{item.button}</button>
+                                        <button className='btn mt-3' style={{ height: 70, width: 400, backgroundColor: '#ffeda5', fontSize: 20 }} onClick={() => navigate('/spotlight_employee', { state: { redirect: item.redirect, title: item.button } })}>{item.button}</button>
                                     </div>
                                 </Col>
                             ))}

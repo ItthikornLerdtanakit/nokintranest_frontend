@@ -99,51 +99,6 @@ export const delete_menu = async (menu_id: number, menu_name: string, menu_type:
     }
 }
 
-export const get_spotlight_menu = async () => {
-    try {
-        const response = await axios.get(ipaddress + import.meta.env.VITE_GET_SPOTLIGHT_MENU);
-        return response.data;
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-export const save_spotlight_menu = async (data: FormData) => {
-    try {
-        const response = await axios.post(ipaddress + import.meta.env.VITE_SAVE_SPOTLIGHT_MENU, data, { headers: { 'Content-Type': 'multipart/form-data' }});
-        return response.data;
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-export const update_default_spotlight_menu = async (spotlight_menu_id: number, spotlight_menu_status: string) => {
-    try {
-        const response = await axios.put(ipaddress + import.meta.env.VITE_UPDATE_DEFAULT_SPOTLIGHT_MENU, { spotlight_menu_id, spotlight_menu_status });
-        return response.data;
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-export const update_edit_spotlight_menu = async (spotlight_menu_id: number, spotlight_menu_button: string, spotlight_menu_redirect: string) => {
-    try {
-        const response = await axios.put(ipaddress + import.meta.env.VITE_UPDATE_EDIT_SPOTLIGHT_MENU, { spotlight_menu_id, spotlight_menu_button, spotlight_menu_redirect });
-        return response.data;
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-export const delete_spotlight_menu = async (spotlight_menu_id: number, spotlight_menu_name: string, spotlight_menu_type: string) => {
-    try {
-        const response = await axios.delete(ipaddress + import.meta.env.VITE_DELETE_SPOTLIGHT_MENU, { params: { spotlight_menu_id, spotlight_menu_name, spotlight_menu_type } });
-        return response.data;
-    } catch (error) {
-        console.error(error);
-    }
-}
-
 export const get_tc_menu = async () => {
     try {
         const response = await axios.get(ipaddress + import.meta.env.VITE_GET_TC_MENU);
@@ -279,6 +234,78 @@ export const delete_corporate_vision = async (corporate_vision_id: number, corpo
     }
 }
 
+export const get_spotlight_menu = async () => {
+    try {
+        const response = await axios.get(ipaddress + import.meta.env.VITE_GET_SPOTLIGHT_MENU);
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const save_spotlight_menu = async (data: FormData) => {
+    try {
+        const response = await axios.post(ipaddress + import.meta.env.VITE_SAVE_SPOTLIGHT_MENU, data, { headers: { 'Content-Type': 'multipart/form-data' }});
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const update_default_spotlight_menu = async (spotlight_menu_id: number, spotlight_menu_status: string) => {
+    try {
+        const response = await axios.put(ipaddress + import.meta.env.VITE_UPDATE_DEFAULT_SPOTLIGHT_MENU, { spotlight_menu_id, spotlight_menu_status });
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const update_edit_spotlight_menu = async (spotlight_menu_id: number, spotlight_menu_button: string, spotlight_menu_redirect: string) => {
+    try {
+        const response = await axios.put(ipaddress + import.meta.env.VITE_UPDATE_EDIT_SPOTLIGHT_MENU, { spotlight_menu_id, spotlight_menu_button, spotlight_menu_redirect });
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const delete_spotlight_menu = async (spotlight_menu_id: number, spotlight_menu_name: string, spotlight_menu_type: string) => {
+    try {
+        const response = await axios.delete(ipaddress + import.meta.env.VITE_DELETE_SPOTLIGHT_MENU, { params: { spotlight_menu_id, spotlight_menu_name, spotlight_menu_type } });
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const get_spotlight = async () => {
+    try {
+        const response = await axios.get(ipaddress + import.meta.env.VITE_GET_SPOTLIGHT);
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const save_spotlight = async (data: FormData) => {
+    try {
+        const response = await axios.post(ipaddress + import.meta.env.VITE_SAVE_SPOTLIGHT, data, { headers: { 'Content-Type': 'multipart/form-data' }});
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const delete_spotlight = async (spotlight_id: number, spotlight_image: string) => {
+    try {
+        const response = await axios.delete(ipaddress + import.meta.env.VITE_DELETE_SPOTLIGHT, { params: { spotlight_id, spotlight_image } });
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 export const get_news = async () => {
     try {
         const response = await axios.get(ipaddress + import.meta.env.VITE_GET_NEWS);
@@ -342,18 +369,19 @@ export const save_document = async (data: FormData) => {
     }
 }
 
-export const update_edit_document = async (document_id: number, document_number: string, document_name: string) => {
+export const update_edit_document = async (document_id: number, document_number: string, document_name: string, document_create: string) => {
     try {
-        const response = await axios.put(ipaddress + import.meta.env.VITE_UPDATE_EDIT_DOCUMENT, { document_id, document_number, document_name });
+        console.log(ipaddress + import.meta.env.VITE_UPDATE_EDIT_DOCUMENT);
+        const response = await axios.put(ipaddress + import.meta.env.VITE_UPDATE_EDIT_DOCUMENT, { document_id, document_number, document_name, document_create });
         return response.data;
     } catch (error) {
         console.error(error);
     }
 }
 
-export const delete_document = async (document_id: number, document_name: string) => {
+export const delete_document = async (document_id: number, document_filename: string) => {
     try {
-        const response = await axios.delete(ipaddress + import.meta.env.VITE_DELETE_DOCUMENT, { params: { document_id, document_name } });
+        const response = await axios.delete(ipaddress + import.meta.env.VITE_DELETE_DOCUMENT, { params: { document_id, document_filename } });
         return response.data;
     } catch (error) {
         console.error(error);
@@ -390,6 +418,42 @@ export const update_edit_announcement = async (announcement_id: number, announce
 export const delete_announcement = async (announcement_id: number, announcement_name: string) => {
     try {
         const response = await axios.delete(ipaddress + import.meta.env.VITE_DELETE_ANNOUNCEMENT, { params: { announcement_id, announcement_name } });
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const get_snaplearn = async () => {
+    try {
+        const response = await axios.get(ipaddress + import.meta.env.VITE_GET_SNAPLEARN);
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const save_snaplearn = async (data: FormData) => {
+    try {
+        const response = await axios.post(ipaddress + import.meta.env.VITE_SAVE_SNAPLEARN, data, { headers: { 'Content-Type': 'multipart/form-data' }});
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const update_snaplearn = async (data: FormData) => {
+    try {
+        const response = await axios.put(ipaddress + import.meta.env.VITE_UPDATE_SNAPLEARN, data, { headers: { 'Content-Type': 'multipart/form-data' }});
+        return response.data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+export const delete_sanplearn = async (snaplearn_id: number, snaplearn_image: string) => {
+    try {
+        const response = await axios.delete(ipaddress + import.meta.env.VITE_DELETE_SNAPLEARN, { params: { snaplearn_id, snaplearn_image } });
         return response.data;
     } catch (error) {
         console.error(error);

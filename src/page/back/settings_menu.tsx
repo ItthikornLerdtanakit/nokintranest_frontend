@@ -34,7 +34,7 @@ const SettingsMenu = () => {
             const updatedMenu: any[] = [];
             for (let i = 0; i < 4; i++) {
                 const findactive = result.find((m: MenuItem) => m.menu_status === `Active${i + 1}`)!;
-                const url = findactive.menu_type === 'link' ? findactive.menu_name : import.meta.env.VITE_IPADDRESS + '/uploads/menu/' + findactive.menu_name;
+                const url = findactive.menu_type === 'link' ? findactive.menu_name : import.meta.env.VITE_IPADDRESS + import.meta.env.VITE_FILE_MENU + findactive.menu_name;
                 updatedMenu.push({
                     button: findactive.menu_button,
                     url: url
