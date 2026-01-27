@@ -37,7 +37,7 @@ const Navbars = () => {
                             <BsGrid3X3GapFill size={26} />
                             <button className='buttonnone' onClick={() => navigate('/home')}><ImHome size={26} /></button>
                         </Col>
-                        <Col className='col-xxl-2 col-xs-auto position-relative' style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10 }}>
+                        <Col className='col-xs-2 position-relative' style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10 }}>
                             <InputGroup style={{ width: 200, height: 28 }}>
                                 <InputGroup.Text style={{ background: 'white', borderRadius: '25px 0 0 25px', padding: '0 10px', height: 28, display: 'flex', alignItems: 'center' }}>
                                     <BsSearch size={14} />
